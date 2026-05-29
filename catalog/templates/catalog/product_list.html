@@ -1,0 +1,35 @@
+{% extends 'catalog/base.html' %}
+{% load my_tags %}
+{% block content %}
+<div class="album py-5 bg-body-tertiary">
+          <div class="container">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+              {% for product in object_list %}
+              <div class="col">
+                <div class="card shadow-sm">
+                  <img src="{{ product.photo | media_filter }}">
+                  <div class="card-body">
+                    <h3 class="card-text">
+                      {{product.name }}
+                      <p>{{product.price}}</p>
+                    </h3>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="btn-group">
+                        {% if user == product.owner %}
+                        <a class="btn btn-primary" href="{% url 'catalog:product_update' product.id %}" role="button">Редактировать</a>
+                        <a class="btn btn-primary" href="{% url 'catalog:product_delete' product.id %}" role="button">Удалить</a>
+                        {% elif perms.products.can_unpublish_status and perms.products.delete_product %}
+                        <a class="btn btn-primary" href="{% url 'catalog:product_delete' product.id %}" role="button">Удалить</a>
+                        {% endif %}
+                        <a class="btn btn-primary" href="{% url 'catalog:product_detail' product.id %}" role="button">Показать</a>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+{% endblock %}

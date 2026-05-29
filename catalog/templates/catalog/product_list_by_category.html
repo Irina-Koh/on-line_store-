@@ -1,0 +1,9 @@
+{% extends 'catalog/base.html' %}
+{% load my_tags %}
+
+<h1>Продукты в категории</h1>
+<ul>
+    {% for product in products %}
+        <li>{{ product.name }}</li>
+    {% endfor %}
+</ul>
