@@ -8,7 +8,6 @@ FORBIDDEN_WORDS = [
     'бесплатно', 'обман', 'полиция', 'радар'
 ]
 
-
 class StyleFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

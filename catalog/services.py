@@ -1,8 +1,7 @@
 from django.core.cache import cache
 from .models import Product, Category
 
-CACHE_TIMEOUT = 60 * 15  # 15 минут
-
+CACHE_TIMEOUT = 60 * 15
 
 def get_products_by_category(category_id):
     cache_key = f'category_{category_id}_products'
