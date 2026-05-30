@@ -157,11 +157,16 @@ LOGIN_URL = 'users:login'
 
 LOGOUT_REDIRECT_URL = 'users:login'
 
-CACHE_ENABLED = True
+CACHE_ENABLED = True if os.getenv('CACHE_ENABLED') == 'True' else False
+
+REDIS_HOST = os.getenv('REDIS_HOST')
+REDIS_PORT = os.getenv('REDIS_PORT')
+CACHE_DB_NUM = os.getenv('CACHE_DB_NUM')
+
 if CACHE_ENABLED:
     CACHES = {
         'default': {
             'BACKEND': 'django.core.cache.backends.redis.RedisCache',
-            'LOCATION': os.getenv('LOCATION'),
+            'LOCATION': os.getenv(f'redis://{REDIS_HOST}:{REDIS_PORT}/{CACHE_DB_NUM}'),
         }
     }
